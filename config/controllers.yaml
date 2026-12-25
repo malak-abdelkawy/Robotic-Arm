@@ -1,1 +1,39 @@
 
+# Joint State Controller
+joint_state_controller:
+  type: joint_state_controller/JointStateController
+  publish_rate: 50
+
+# Joint 1 Controller
+joint1_position_controller:
+  type: position_controllers/JointPositionController
+  joint: joint1
+
+# Joint 2 Controller
+joint2_position_controller:
+  type: position_controllers/JointPositionController
+  joint: joint2
+
+# Joint 3 Controller
+joint3_position_controller:
+  type: position_controllers/JointPositionController
+  joint: joint3
+
+# Gazebo PID Gains
+gazebo_ros_control:
+  pid_gains:
+    joint1:
+      p: 100.0
+      i: 0.01
+      d: 10.0
+
+    joint2:
+      p: 100.0
+      i: 0.01
+      d: 10.0
+
+    joint3:
+      p: 100.0
+      i: 0.01
+      d: 10.0
+
