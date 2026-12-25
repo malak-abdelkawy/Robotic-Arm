@@ -1,1 +1,26 @@
 
+# =========================================================
+# File: MoveToPose.srv
+# Package: robotic_arm_project
+# Role: Person 5 - ROS Messages and Services
+#
+# Description:
+# Defines a ROS service that receives a requested
+# robotic arm pose and returns the execution result.
+#
+# Request:
+# - pose_name: home, pick, or place
+#
+# Response:
+# - success: indicates whether the request was accepted
+#   and successfully handled.
+# - message: provides information about the result.
+#
+# Service Name: /move_to_pose
+# =========================================================
+
+string pose_name
+---
+bool success
+string message
+
