@@ -1,1 +1,24 @@
+# Predefined arm poses - 3-DOF Robotic Arm
+# Each pose = 3 joint angles in radians: joint1, joint2, joint3
+# Joint limits from urdf/arm_3dof.xacro:
+#   joint1 [-3.14, 3.14]   joint2 [-1.57, 1.57]   joint3 [-1.57, 1.57]
 
+poses:
+
+  # arm straight up, no extension
+  home:
+    joint1: 0.0
+    joint2: 0.0
+    joint3: 0.0
+
+  # reach forward and down to grab an object on the table
+  pick:
+    joint1: 0.0
+    joint2: 0.60
+    joint3: -0.90
+
+  # rotate to the side and drop the object
+  place:
+    joint1: 1.57
+    joint2: 0.80
+    joint3: -0.60

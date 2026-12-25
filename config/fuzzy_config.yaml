@@ -1,1 +1,55 @@
+# Fuzzy Logic configuration - 3-DOF Robotic Arm
+# Loaded into the ROS Parameter Server and read by scripts/fuzzy_controller.py
+# Owner: Configurations & Robot Poses
 
+fuzzy_controller:
+
+  # ---------------- Control loop ----------------
+  rate: 50                    # control loop frequency (Hz)
+  max_output_velocity: 0.3    # max change added to the position command per second (rad/s)
+
+  # ---------------- Input scaling ----------------
+  # error is divided by max_error  -> range [-1, 1]
+  # rate of error is divided by max_rate -> range [-1, 1]
+  scaling:
+    joint1:
+      min: -3.14
+      max: 3.14
+      max_error: 3.14
+      max_rate: 1.0
+    joint2:
+      min: -1.57
+      max: 1.57
+      max_error: 1.57
+      max_rate: 1.0
+    joint3:
+      min: -1.57
+      max: 1.57
+      max_error: 1.57
+      max_rate: 1.0
+
+  # ---------------- Membership functions ----------------
+  # 5 triangular sets over the normalized range [-1, 1]
+  # width = half of the triangle base
+  membership:
+    labels: [NB, NS, ZE, PS, PB]
+    centers: [-1.0, -0.5, 0.0, 0.5, 1.0]
+    width: 0.5
+
+  # ---------------- Rule base ----------------
+  # rows    = error        (NB, NS, ZE, PS, PB)
+  # columns = rate of error (NB, NS, ZE, PS, PB)
+  # value   = index of the output set (0=NB, 1=NS, 2=ZE, 3=PS, 4=PB)
+  rules:
+    - [0, 0, 0, 1, 2]
+    - [0, 0, 1, 2, 3]
+    - [0, 1, 2, 3, 4]
+    - [1, 2, 3, 4, 4]
+    - [2, 3, 4, 4, 4]
+
+  # ---------------- Default target ----------------
+  # used when no pose is requested yet (arm straight up)
+  desired_positions:
+    joint1: 0.0
+    joint2: 0.0
+    joint3: 0.0
