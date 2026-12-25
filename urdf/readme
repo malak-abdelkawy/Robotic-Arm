@@ -1,0 +1,47 @@
+
+<!--
+  Robot Name: arm_3dof
+  Robot Type: 3-DOF Robotic Arm
+
+  ROBOT PARAMETERS:
+  - Number of Links: 3
+  - Number of Revolute Joints: 3
+  - Base Link: base_link
+
+  LINK DIMENSIONS:
+  - Base: Cylindrical (Radius: 0.12 m, Height: 0.10 m)
+  - Link 1: 0.30 m
+  - Link 2: 0.25 m
+  - Link 3: 0.20 m
+  - Link Cross-section: 0.05 x 0.05 m
+
+  LINK MASSES:
+  - Base: 2.0 kg
+  - Link 1: 0.5 kg
+  - Link 2: 0.4 kg
+  - Link 3: 0.3 kg
+
+  JOINT CONFIGURATION:
+  - joint1: Revolute, Axis Z (0, 0, 1)
+  - joint2: Revolute, Axis Y (0, 1, 0)
+  - joint3: Revolute, Axis Y (0, 1, 0)
+
+  JOINT LIMITS:
+  - joint1: [-3.14, 3.14] rad
+  - joint2: [-1.57, 1.57] rad
+  - joint3: [-1.57, 1.57] rad
+
+  TRANSMISSIONS:
+  - trans1 -> motor1 -> joint1
+  - trans2 -> motor2 -> joint2
+  - trans3 -> motor3 -> joint3
+
+  HARDWARE INTERFACE:
+  - PositionJointInterface
+
+  TRANSMISSION TYPE:
+  - SimpleTransmission
+
+  MECHANICAL REDUCTION:
+  - 1
+-->
