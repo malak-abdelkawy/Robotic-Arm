@@ -1,1 +1,146 @@
+<?xml version="1.0"?>
+<robot name="arm_3dof" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Dimensions -->
+  <xacro:property name="base_height" value="0.10"/>
+  <xacro:property name="link1_length" value="0.30"/>
+  <xacro:property name="link2_length" value="0.25"/>
+  <xacro:property name="link3_length" value="0.20"/>
+
+  <!-- Reusable box link -->
+  <xacro:macro name="box_link" params="name length mass">
+    <link name="${name}">
+      <visual>
+        <origin xyz="${length/2} 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="${length} 0.05 0.05"/>
+        </geometry>
+        <material name="blue">
+          <color rgba="0.1 0.3 0.8 1"/>
+        </material>
+      </visual>
+
+      <collision>
+        <origin xyz="${length/2} 0 0"/>
+        <geometry>
+          <box size="${length} 0.05 0.05"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+        <origin xyz="${length/2} 0 0"/>
+        <mass value="${mass}"/>
+        <inertia ixx="0.001" ixy="0" ixz="0"
+                 iyy="0.001" iyz="0" izz="0.001"/>
+      </inertial>
+    </link>
+  </xacro:macro>
+
+  <!-- Base -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.12" length="${base_height}"/>
+      </geometry>
+      <material name="gray">
+        <color rgba="0.5 0.5 0.5 1"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.12" length="${base_height}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.0"/>
+      <origin xyz="0 0 0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0"
+               iyy="0.01" iyz="0" izz="0.01"/>
+    </inertial>
+  </link>
+
+  <!-- Links -->
+  <xacro:box_link name="link1" length="${link1_length}" mass="0.5"/>
+  <xacro:box_link name="link2" length="${link2_length}" mass="0.4"/>
+  <xacro:box_link name="link3" length="${link3_length}" mass="0.3"/>
+
+  <!-- Joint 1: Base rotation -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0 0 ${base_height/2}" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14"
+           effort="20" velocity="1.0"/>
+  </joint>
+
+  <!-- Joint 2: Shoulder -->
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="${link1_length} 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57"
+           effort="20" velocity="1.0"/>
+  </joint>
+
+  <!-- Joint 3: Elbow -->
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin xyz="${link2_length} 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57"
+           effort="10" velocity="1.0"/>
+  </joint>
+
+  <!-- Transmission for Joint 1 -->
+  <transmission name="trans1">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="joint1">
+      <hardwareInterface>
+        hardware_interface/PositionJointInterface
+      </hardwareInterface>
+    </joint>
+    <actuator name="motor1">
+      <mechanicalReduction>1</mechanicalReduction>
+      <hardwareInterface>
+        hardware_interface/PositionJointInterface
+      </hardwareInterface>
+    </actuator>
+  </transmission>
+
+  <!-- Transmission for Joint 2 -->
+  <transmission name="trans2">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="joint2">
+      <hardwareInterface>
+        hardware_interface/PositionJointInterface
+      </hardwareInterface>
+    </joint>
+    <actuator name="motor2">
+      <mechanicalReduction>1</mechanicalReduction>
+      <hardwareInterface>
+        hardware_interface/PositionJointInterface
+      </hardwareInterface>
+    </actuator>
+  </transmission>
+
+  <!-- Transmission for Joint 3 -->
+  <transmission name="trans3">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="joint3">
+      <hardwareInterface>
+        hardware_interface/PositionJointInterface
+      </hardwareInterface>
+    </joint>
+    <actuator name="motor3">
+      <mechanicalReduction>1</mechanicalReduction>
+      <hardwareInterface>
+        hardware_interface/PositionJointInterface
+      </hardwareInterface>
+    </actuator>
+  </transmission>
+
+</robot>
 
