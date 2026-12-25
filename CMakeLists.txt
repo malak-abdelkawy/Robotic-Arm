@@ -39,6 +39,8 @@ catkin_package(
 catkin_install_python(
   PROGRAMS
   scripts/user_commander_node.py
+  scripts/arm_controller_node.py
+  scripts/fuzzy_controller.py
   DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION}
 )
 
