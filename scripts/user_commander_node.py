@@ -1,3 +1,24 @@
+# =========================================================
+# File: user_commander_node.py
+# Package: robotic_arm_project
+# Role: Person 5 - User Interface
+#
+# Description:
+# Provides a terminal-based interface for controlling
+# the 3-DOF robotic arm.
+#
+# Main Functions:
+# 1. Connects to the MoveToPose ROS service.
+# 2. Receives pose names from the user.
+# 3. Sends pose requests to the Main Controller.
+# 4. Displays the service execution result.
+# 5. Subscribes to ArmStatus to monitor the arm state.
+#
+# Service: /move_to_pose
+# Topic: /arm_status
+#
+# Available Poses: home, pick, place
+# =========================================================
 
 #!/usr/bin/env python3
 
