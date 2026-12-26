@@ -1,19 +1,44 @@
 <launch>
-  <include file="$(find gazebo_ros)/launch/empty_world.launch"/>
 
+  <!-- Custom World Argument -->
+  <arg name="world"
+       default="$(find robotic_arm_project)/worlds/custom.world"/>
+
+  <!-- Launch Gazebo with Custom World -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world)"/>
+  </include>
+
+  <!-- Load Robot Description -->
   <param name="robot_description"
          command="$(find xacro)/xacro $(find robotic_arm_project)/urdf/arm_3dof.xacro"/>
 
+  <!-- Load Configuration Files -->
   <rosparam file="$(find robotic_arm_project)/config/controllers.yaml" command="load"/>
   <rosparam file="$(find robotic_arm_project)/config/fuzzy_config.yaml" command="load"/>
   <rosparam file="$(find robotic_arm_project)/config/poses.yaml" command="load"/>
 
-  <node name="spawn_arm" pkg="gazebo_ros" type="spawn_model"
-        args="-urdf -param robot_description -model arm_3dof"/>
+  <!-- Spawn Robot in Gazebo -->
+  <node name="spawn_arm"
+        pkg="gazebo_ros"
+        type="spawn_model"
+        args="-urdf -param robot_description -model arm_3dof"
+        output="screen"/>
 
-  <node name="controller_spawner" pkg="controller_manager" type="spawner" output="screen"
-        args="joint_state_controller joint1_position_controller
-              joint2_position_controller joint3_position_controller"/>
+  <!-- Spawn Joint Controllers -->
+  <node name="controller_spawner"
+        pkg="controller_manager"
+        type="spawner"
+        output="screen"
+        args="joint_state_controller
+              joint1_position_controller
+              joint2_position_controller
+              joint3_position_controller"/>
 
-  <node name="arm_controller" pkg="robotic_arm_project" type="arm_controller_node.py" output="screen"/>
+  <!-- Main Arm Controller -->
+  <node name="arm_controller"
+        pkg="robotic_arm_project"
+        type="arm_controller_node.py"
+        output="screen"/>
+
 </launch>
