@@ -25,15 +25,15 @@ gazebo_ros_control:
     joint1:
       p: 100.0
       i: 0.01
-      d: 10.0
+      d: 1.0
 
     joint2:
       p: 100.0
       i: 0.01
-      d: 10.0
+      d: 1.0
 
     joint3:
       p: 100.0
       i: 0.01
-      d: 10.0
+      d: 1.0
 
