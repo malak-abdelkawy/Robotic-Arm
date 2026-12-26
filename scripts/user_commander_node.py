@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 # =========================================================
 # File: user_commander_node.py
 # Package: robotic_arm_project
@@ -20,7 +21,6 @@
 # Available Poses: home, pick, place
 # =========================================================
 
-#!/usr/bin/env python3
 
 import rospy
 
