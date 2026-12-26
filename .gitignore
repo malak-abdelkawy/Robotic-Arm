@@ -1,0 +1,28 @@
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ROS / catkin
+build/
+devel/
+logs/
+*.log
+.catkin_workspace
+*.bag
+
+# Gazebo
+*.sdf.bak
+gazebo_models/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*~
+
+# Reports build output
+docs/_build/
+*.aux
