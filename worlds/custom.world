@@ -1,1 +1,151 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="robotic_arm_world">
+
+    <!-- Physics -->
+    <physics name="default_physics" type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+
+    <!-- Gravity -->
+    <gravity>0 0 -9.8</gravity>
+
+    <!-- Ground Plane -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- Sun Light -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+
+    <!-- Table -->
+    <model name="robot_table">
+      <static>true</static>
+
+      <link name="table_link">
+
+        <!-- Table Top -->
+        <visual name="table_top_visual">
+          <pose>0 0 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 1.6 0.06</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.45 0.28 0.15 1</ambient>
+            <diffuse>0.55 0.35 0.20 1</diffuse>
+          </material>
+        </visual>
+
+        <collision name="table_top_collision">
+          <pose>0 0 0.17 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.8 1.6 0.06</size>
+            </box>
+          </geometry>
+        </collision>
+
+        <!-- Front Left Leg -->
+        <visual name="leg_1_visual">
+          <pose>0.82 0.72 0.085 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.17</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+
+        <collision name="leg_1_collision">
+          <pose>0.82 0.72 0.085 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.17</size>
+            </box>
+          </geometry>
+        </collision>
+
+        <!-- Front Right Leg -->
+        <visual name="leg_2_visual">
+          <pose>0.82 -0.72 0.085 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.17</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+
+        <collision name="leg_2_collision">
+          <pose>0.82 -0.72 0.085 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.17</size>
+            </box>
+          </geometry>
+        </collision>
+
+        <!-- Back Left Leg -->
+        <visual name="leg_3_visual">
+          <pose>-0.82 0.72 0.085 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.17</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+
+        <collision name="leg_3_collision">
+          <pose>-0.82 0.72 0.085 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.17</size>
+            </box>
+          </geometry>
+        </collision>
+
+        <!-- Back Right Leg -->
+        <visual name="leg_4_visual">
+          <pose>-0.82 -0.72 0.085 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.17</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.3 0.3 0.3 1</ambient>
+            <diffuse>0.4 0.4 0.4 1</diffuse>
+          </material>
+        </visual>
+
+        <collision name="leg_4_collision">
+          <pose>-0.82 -0.72 0.085 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 0.08 0.17</size>
+            </box>
+          </geometry>
+        </collision>
+
+      </link>
+    </model>
+
+  </world>
+</sdf>
 
