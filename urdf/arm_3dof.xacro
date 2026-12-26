@@ -142,5 +142,18 @@
     </actuator>
   </transmission>
 
+  <!-- Fix the base above the ground -->
+  <link name="world"/>
+  <joint name="world_joint" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 0.25"/>
+  </joint>
+
+  <!-- Needed so Gazebo can load the controllers -->
+  <gazebo>
+    <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so"/>
+  </gazebo>
+
 </robot>
 
